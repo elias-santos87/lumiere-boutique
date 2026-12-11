@@ -1,0 +1,504 @@
+/* CONFIGURAÇÃO GERAL */
+* { /* Seletor universal: aplica as regras a todos os elementos da página */
+    margin: 0; /* Remove margens externas padrão do navegador */
+    padding: 0; /* Remove espaçamentos internos padrão do navegador */
+    box-sizing: border-box; /* Inclui borda e padding no cálculo total da largura e altura */
+} /* Fecha o seletor universal */
+
+html { /* Elemento raiz do documento */
+    scroll-behavior: smooth; /* Rola suavemente ao clicar nos links do menu */
+} /* Fecha as regras de html */
+
+body { /* Corpo visível da página */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Define fonte limpa e legível para textos corridos */
+    background-color: #ffffff; /* Fundo principal branco */
+    color: #1f1c1a; /* Cor padrão de texto em cinza-escuro quente */
+    line-height: 1.65; /* Espaçamento confortável entre linhas */
+    padding-bottom: 84px; /* Reserva espaço extra na base para o botão flutuante não cobrir o fim da página */
+    overflow-x: hidden; /* Evita barra de rolagem horizontal indesejada */
+} /* Fecha as regras de body */
+
+/* TOPO / MENU */
+.topo { /* Barra superior com marca e navegação */
+    position: sticky; /* Mantém o menu fixo no topo enquanto a página rola */
+    top: 0; /* Encosta exatamente a 0px da borda superior */
+    z-index: 1000; /* Garante que fique acima das outras camadas durante a rolagem */
+    display: flex; /* Organiza a marca e os links em linha usando Flexbox */
+    justify-content: space-between; /* Coloca a marca à esquerda e o menu à direita */
+    align-items: center; /* Centraliza verticalmente os itens do topo */
+    padding: 16px 5%; /* Coloca 16px em cima/baixo e 5% nas laterais */
+    background-color: rgba(255, 255, 255, 0.96); /* Fundo branco com leve transparência */
+    border-bottom: 1px solid #ece6df; /* Linha fina bege-clara na base do cabeçalho */
+} /* Fecha as regras de .topo */
+
+.marca { /* Logo / nome da boutique no topo */
+    font-family: Georgia, "Times New Roman", serif; /* Fonte serifada clássica com ar de boutique */
+    font-size: 1.45rem; /* Define o tamanho da marca */
+    letter-spacing: 5px; /* Aumenta o espaço entre letras para estilo editorial */
+    text-decoration: none; /* Remove o sublinhado padrão do link */
+    color: #1f1c1a; /* Define a cor escura da marca */
+    font-weight: 600; /* Peso seminegrito */
+} /* Fecha as regras de .marca */
+
+.navegacao { /* Container dos links do menu */
+    display: flex; /* Alinha os links lado a lado */
+    flex-wrap: wrap; /* Permite quebrar linha em telas muito estreitas */
+    gap: 20px; /* Cria 20px de espaço uniforme entre os links */
+} /* Fecha as regras de .navegacao */
+
+.navegacao a { /* Cada link do menu */
+    text-decoration: none; /* Remove o sublinhado do link */
+    color: #4a433e; /* Cinza-amarronzado suave */
+    font-size: 0.92rem; /* Tamanho discreto e legível */
+    transition: color 0.25s ease; /* Suaviza a mudança de cor ao passar o mouse */
+} /* Fecha as regras de .navegacao a */
+
+.navegacao a:hover { /* Estado quando o mouse passa sobre o link do menu */
+    color: #9c7248; /* Troca a cor para bronze/dourado */
+} /* Fecha as regras de .navegacao a:hover */
+
+/* 1. PÁGINA INICIAL CHAMATIVA (HERO) */
+.hero { /* Seção principal de abertura */
+    position: relative; /* Serve de referência para posicionar camadas internas absolutas */
+    min-height: 84vh; /* Ocupa 84% da altura inicial da tela no desktop */
+    display: flex; /* Usa Flexbox para centralizar o conteúdo */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    text-align: center; /* Centraliza as linhas de texto */
+    padding: 60px 20px; /* Dá respiro interno para o conteúdo não encostar nas bordas */
+    overflow: hidden; /* Corta sobras da imagem quando o parallax desloca ou aproxima o fundo */
+    background-color: #171412; /* Cor escura de segurança caso a imagem demore a carregar */
+} /* Fecha as regras de .hero */
+
+.hero-imagem { /* Camada da foto de fundo com parallax */
+    --parallax-y: 0px; /* Variável CSS atualizada pelo JavaScript conforme a rolagem */
+    --parallax-scale: 1.08; /* Escala inicial leve para evitar bordas vazias no movimento do parallax */
+    position: absolute; /* Posiciona a foto dentro da seção .hero */
+    inset: -14% 0; /* Estende 14% em cima e embaixo para dar margem ao deslocamento vertical */
+    background-image: url("https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1400&q=80"); /* Define a foto editorial de araras e roupas */
+    background-size: cover; /* Faz a imagem cobrir toda a área mantendo suas proporções */
+    background-position: center; /* Centraliza o foco horizontal e vertical da foto */
+    background-repeat: no-repeat; /* Impede que a imagem se repita como mosaico */
+    background-attachment: scroll; /* Mantém a foto vinculada ao elemento para o transform funcionar com fluidez */
+    transform: translate3d(0, var(--parallax-y), 0) scale(var(--parallax-scale)); /* Aplica deslocamento vertical e zoom usando aceleração da GPU */
+    will-change: transform; /* Prepara o navegador para animar transform suavemente */
+    z-index: 1; /* Mantém a foto na camada de fundo, atrás da vinheta e do texto */
+} /* Fecha as regras de .hero-imagem */
+
+.hero-escuro { /* Camada degradê escura sobre a foto */
+    position: absolute; /* Cobre toda a seção .hero */
+    inset: 0; /* Encosta nos quatro lados (0px) */
+    background: linear-gradient( /* Cria degradê escuro do topo à base para garantir boa leitura do texto branco */
+        180deg, /* Direção de cima (0%) para baixo (100%) */
+        rgba(18, 15, 13, 0.72) 0%, /* Topo mais escuro para destacar a abertura */
+        rgba(18, 15, 13, 0.52) 50%, /* Meio equilibrado para mostrar a foto e manter leitura */
+        rgba(18, 15, 13, 0.82) 100% /* Base mais escura para reforçar o contraste dos botões */
+    ); /* Fecha o linear-gradient */
+    z-index: 2; /* Fica acima da foto (.hero-imagem) e abaixo do texto (.hero-texto) */
+} /* Fecha as regras de .hero-escuro */
+
+.hero-texto { /* Container central do conteúdo da abertura */
+    position: relative; /* Mantém o conteúdo acima das camadas absolutas de fundo */
+    z-index: 3; /* Camada frontal da seção hero */
+    max-width: 720px; /* Limita a largura para leitura confortável */
+    color: #ffffff; /* Texto branco para alto contraste sobre o fundo escuro */
+} /* Fecha as regras de .hero-texto */
+
+.etiqueta { /* Selo curto acima do título principal */
+    display: inline-block; /* Permite aplicar margem e espaçamento entre letras */
+    font-size: 0.75rem; /* Tamanho pequeno e elegante */
+    letter-spacing: 3px; /* Espaçamento amplo entre letras */
+    color: #e6cbb0; /* Tom champanhe suave */
+    font-weight: 600; /* Seminegrito para destacar sutilmente */
+    margin-bottom: 14px; /* Dá 14px de espaço abaixo da etiqueta */
+} /* Fecha as regras de .etiqueta */
+
+.hero-texto h1 { /* Título principal chamativo */
+    font-family: Georgia, "Times New Roman", serif; /* Fonte serifada clássica com ar de boutique */
+    font-size: 3.4rem; /* Tamanho grande no desktop para impacto visual imediato */
+    font-weight: 500; /* Peso refinado */
+    line-height: 1.15; /* Altura de linha ajustada para títulos grandes */
+    margin-bottom: 18px; /* Dá 18px de espaço antes do parágrafo */
+} /* Fecha as regras de .hero-texto h1 */
+
+.hero-texto p { /* Parágrafo descritivo da abertura */
+    font-size: 1.1rem; /* Tamanho confortável para leitura */
+    color: #f3efe9; /* Branco quente suave */
+    max-width: 580px; /* Limita a largura para evitar linhas longas */
+    margin: 0 auto 30px; /* Centraliza horizontalmente e dá 30px de espaço antes dos botões */
+} /* Fecha as regras de .hero-texto p */
+
+.hero-acoes { /* Container que alinha os botões principais */
+    display: flex; /* Usa Flexbox para organizar os botões */
+    flex-wrap: wrap; /* Permite quebrar linha em telas estreitas */
+    justify-content: center; /* Centraliza os botões na horizontal */
+    gap: 14px; /* Dá 14px de espaço entre os botões */
+    margin-bottom: 24px; /* Dá 24px de espaço abaixo dos botões */
+} /* Fecha as regras de .hero-acoes */
+
+.botao-claro { /* Botão secundário com borda branca */
+    display: inline-block; /* Permite definir padding, borda e transição suave */
+    padding: 13px 26px; /* Coloca 13px em cima/baixo e 26px nas laterais */
+    border: 1px solid #ffffff; /* Cria borda fina branca de 1px */
+    color: #ffffff; /* Define o texto como branco */
+    text-decoration: none; /* Remove o sublinhado do link */
+    font-size: 0.92rem; /* Define o tamanho da fonte */
+    font-weight: 500; /* Peso médio */
+    border-radius: 4px; /* Arredonda levemente os cantos */
+    transition: background-color 0.25s ease, color 0.25s ease; /* Suaviza a troca de cores no hover */
+} /* Fecha as regras de .botao-claro */
+
+.botao-claro:hover { /* Estado ao passar o mouse sobre .botao-claro */
+    background-color: #ffffff; /* Preenche o fundo de branco */
+    color: #1f1c1a; /* Escurece o texto para manter o contraste */
+} /* Fecha as regras de .botao-claro:hover */
+
+.botao-destaque { /* Botão principal de destaque em tom bronze */
+    display: inline-block; /* Permite definir padding, fundo e transição suave */
+    padding: 13px 26px; /* Coloca 13px em cima/baixo e 26px nas laterais */
+    background-color: #b08968; /* Tom bronze/caramelo que harmoniza com a boutique e chama atenção */
+    border: 1px solid #b08968; /* Borda da mesma cor do fundo */
+    color: #ffffff; /* Texto branco */
+    text-decoration: none; /* Remove o sublinhado do link */
+    font-size: 0.92rem; /* Tamanho da fonte */
+    font-weight: 600; /* Seminegrito para destacar a ação */
+    border-radius: 4px; /* Arredonda levemente os cantos */
+    transition: background-color 0.25s ease, border-color 0.25s ease; /* Suaviza a troca de cor no hover */
+} /* Fecha as regras de .botao-destaque */
+
+.botao-destaque:hover { /* Estado ao passar o mouse sobre .botao-destaque */
+    background-color: #9c7248; /* Escurece levemente o tom bronze */
+    border-color: #9c7248; /* Mantém a borda alinhada ao fundo */
+} /* Fecha as regras de .botao-destaque:hover */
+
+.hero-beneficios { /* Faixa curta de diferenciais abaixo dos botões */
+    display: flex; /* Organiza os itens em linha */
+    flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+    justify-content: center; /* Centraliza os itens */
+    gap: 10px; /* Dá 10px de espaço entre os itens e o separador */
+    font-size: 0.85rem; /* Tamanho discreto */
+    color: #e6dfd7; /* Bege/cinza claro legível sobre o fundo escuro */
+} /* Fecha as regras de .hero-beneficios */
+
+/* DESTAQUE DE PEÇA NA PÁGINA INICIAL */
+.destaque-peca { /* Seção posicionada logo após o hero para destacar a peça */
+    padding: 44px 5%; /* Dá 44px de espaço em cima/baixo e 5% nas laterais */
+    background-color: #f7f4ef; /* Fundo creme/areia suave */
+    border-bottom: 1px solid #ece6df; /* Linha fina bege-clara na base */
+    scroll-margin-top: 76px; /* Evita que o menu fixo encoste ao rolar até aqui */
+} /* Fecha as regras de .destaque-peca */
+
+.destaque-card { /* Cartão principal do destaque de peça */
+    display: grid; /* Organiza a foto e o conteúdo em grade */
+    grid-template-columns: minmax(260px, 360px) 1fr; /* Coluna da foto entre 260px e 360px, e o restante para o texto */
+    align-items: center; /* Centraliza verticalmente a foto e as informações */
+    gap: 28px; /* Cria 28px de espaço entre a foto e o texto */
+    background-color: #ffffff; /* Fundo branco do cartão */
+    border: 1px solid #e7e0d8; /* Borda fina bege-claro */
+    border-radius: 8px; /* Arredonda os cantos em 8px */
+    padding: 20px; /* Dá 20px de preenchimento interno */
+    text-align: left; /* Alinha os textos à esquerda */
+} /* Fecha as regras de .destaque-card */
+
+.destaque-foto { /* Moldura da foto da peça */
+    border-radius: 6px; /* Arredonda os cantos da imagem em 6px */
+    overflow: hidden; /* Corta sobras da imagem para respeitar o border-radius */
+    aspect-ratio: 4 / 3; /* Mantém proporção retangular equilibrada da foto */
+    background-color: #ece6df; /* Cor de fundo enquanto a imagem carrega */
+} /* Fecha as regras de .destaque-foto */
+
+.destaque-foto img { /* Imagem da peça em destaque */
+    width: 100%; /* Ocupa 100% da largura da caixa .destaque-foto */
+    height: 100%; /* Ocupa 100% da altura da caixa .destaque-foto */
+    object-fit: cover; /* Preenche a caixa sem distorcer a foto */
+    object-position: center top; /* Prioriza o rosto e o corte superior do sobretudo */
+    display: block; /* Remove espaço em branco indesejado abaixo da imagem */
+} /* Fecha as regras de .destaque-foto img */
+
+.destaque-selo { /* Etiqueta superior do destaque */
+    display: inline-block; /* Permite aplicar margem e espaçamento entre letras */
+    font-size: 0.72rem; /* Tamanho pequeno */
+    letter-spacing: 2px; /* Espaça as letras para estilo editorial */
+    color: #9c7248; /* Tom bronze/dourado da marca */
+    font-weight: 700; /* Negrito para chamar atenção */
+    margin-bottom: 8px; /* Dá 8px de espaço abaixo do selo */
+} /* Fecha as regras de .destaque-selo */
+
+.destaque-conteudo h2 { /* Título com o nome da peça */
+    font-family: Georgia, "Times New Roman", serif; /* Fonte serifada elegante */
+    font-size: 1.75rem; /* Tamanho de destaque para o nome da peça */
+    font-weight: 500; /* Peso refinado */
+    color: #1f1c1a; /* Cor escura principal */
+    margin-bottom: 10px; /* Dá 10px de espaço abaixo do nome da peça */
+} /* Fecha as regras de .destaque-conteudo h2 */
+
+.destaque-conteudo p { /* Descrição da peça */
+    color: #4a433e; /* Cinza-amarronzado suave */
+    font-size: 0.98rem; /* Tamanho confortável para leitura */
+    max-width: 540px; /* Limita a largura para evitar linhas longas */
+} /* Fecha as regras de .destaque-conteudo p */
+
+.destaque-preco-linha { /* Linha que junta preço e condição de pagamento */
+    display: flex; /* Coloca preço e condição lado a lado */
+    flex-wrap: wrap; /* Permite quebrar linha em telas estreitas */
+    align-items: baseline; /* Alinha o preço e a condição pela base do texto */
+    gap: 12px; /* Dá 12px de espaço entre o preço e a condição */
+    margin: 18px 0 20px; /* Dá 18px em cima e 20px embaixo antes do botão */
+} /* Fecha as regras de .destaque-preco-linha */
+
+.destaque-preco { /* Ajuste específico do preço no bloco de destaque */
+    margin: 0; /* Remove margem vertical padrão de .valor */
+    font-size: 1.35rem; /* Deixa o preço mais visível */
+} /* Fecha as regras de .destaque-preco */
+
+.destaque-condicao { /* Texto complementar ao lado do preço */
+    font-size: 0.88rem; /* Tamanho discreto */
+    color: #6b6058; /* Cinza/marrom claro */
+} /* Fecha as regras de .destaque-condicao */
+
+.destaque-conteudo .botao-escuro { /* Botão de WhatsApp dentro do bloco de destaque */
+    width: auto; /* Ajusta a largura ao texto no desktop */
+    padding: 12px 22px; /* Dá 12px em cima/baixo e 22px nas laterais */
+} /* Fecha as regras de .destaque-conteudo .botao-escuro */
+
+/* SEÇÕES INTERNAS */
+.secao { /* Estilo base das seções da página */
+    padding: 68px 5%; /* Dá 68px em cima/baixo e 5% nas laterais */
+    scroll-margin-top: 76px; /* Evita que o menu fixo cubra o início da seção ao clicar nos links */
+} /* Fecha as regras de .secao */
+
+.secao-areia { /* Variação de fundo para alternar seções */
+    background-color: #f7f4ef; /* Fundo creme/areia suave */
+    border-top: 1px solid #ece6df; /* Linha fina bege-clara no topo */
+    border-bottom: 1px solid #ece6df; /* Linha fina bege-clara na base */
+} /* Fecha as regras de .secao-areia */
+
+.caixa { /* Container centralizador do conteúdo de cada seção */
+    max-width: 1080px; /* Limita largura máxima em telas grandes */
+    margin: 0 auto; /* Centraliza a caixa na horizontal */
+    text-align: center; /* Centraliza títulos e textos introdutórios */
+} /* Fecha as regras de .caixa */
+
+.mini-titulo { /* Pequeno rótulo acima dos títulos das seções */
+    display: inline-block; /* Permite aplicar margem inferior */
+    font-size: 0.75rem; /* Tamanho pequeno */
+    letter-spacing: 2.5px; /* Espaçamento entre letras */
+    color: #9c7248; /* Cor bronze/dourado da marca */
+    font-weight: 600; /* Seminegrito */
+    margin-bottom: 8px; /* Dá 8px de espaço abaixo do mini-título */
+} /* Fecha as regras de .mini-titulo */
+
+.secao h2 { /* Títulos principais das seções */
+    font-family: Georgia, "Times New Roman", serif; /* Fonte serifada elegante */
+    font-size: 2.1rem; /* Tamanho equilibrado para títulos de seção */
+    font-weight: 500; /* Peso refinado */
+    color: #1f1c1a; /* Cor escura principal */
+    margin-bottom: 16px; /* Dá 16px de espaço abaixo do título */
+} /* Fecha as regras de .secao h2 */
+
+.texto-longo { /* Parágrafo explicativo sobre a loja */
+    max-width: 680px; /* Limita a largura para facilitar a leitura */
+    margin: 0 auto; /* Centraliza o parágrafo */
+    color: #4a433e; /* Cinza-amarronzado suave */
+} /* Fecha as regras de .texto-longo */
+
+/* ANIMAÇÃO LEVE AO ROLAR (SEMPRE MANTENDO LEGIBILIDADE) */
+.animar-rolagem { /* Estado inicial aplicado via JS antes de entrar na tela */
+    transform: translateY(18px); /* Desloca o elemento 18px para baixo */
+    transition: transform 0.55s ease-out; /* Anima o deslocamento vertical de forma suave em 0.55s */
+    will-change: transform; /* Otimiza a animação de deslocamento */
+} /* Fecha as regras de .animar-rolagem */
+
+.animar-rolagem.ativo { /* Estado quando o elemento entra na área visível */
+    transform: translateY(0); /* Retorna o elemento para a posição normal (0px) */
+} /* Fecha as regras de .animar-rolagem.ativo */
+
+/* 3. SERVIÇOS E PREÇOS */
+.grade { /* Grade responsiva dos cartões de serviço */
+    display: grid; /* Ativa layout em grade */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Cria colunas que se ajustam sozinhas à tela */
+    gap: 24px; /* Cria 24px de espaço entre os cartões */
+    margin-top: 32px; /* Dá 32px de espaço acima da grade */
+    text-align: left; /* Alinha o texto à esquerda dentro de cada cartão */
+} /* Fecha as regras de .grade */
+
+.cartao { /* Cartão individual de serviço */
+    background-color: #ffffff; /* Fundo branco do cartão */
+    border: 1px solid #e7e0d8; /* Borda fina bege-claro */
+    border-radius: 8px; /* Arredonda os cantos em 8px */
+    padding: 28px; /* Dá 28px de espaçamento interno */
+    display: flex; /* Usa Flexbox para organizar o conteúdo interno */
+    flex-direction: column; /* Empilha título, descrição, valor e botão na vertical */
+    justify-content: space-between; /* Mantém os botões alinhados na base dos cartões */
+} /* Fecha as regras de .cartao */
+
+.cartao h3 { /* Título de cada serviço */
+    font-family: Georgia, "Times New Roman", serif; /* Fonte serifada elegante */
+    font-size: 1.3rem; /* Tamanho do título do serviço */
+    font-weight: 500; /* Peso elegante */
+    color: #1f1c1a; /* Cor escura principal */
+    margin-bottom: 10px; /* Dá 10px de espaço abaixo do título */
+} /* Fecha as regras de .cartao h3 */
+
+.cartao p { /* Descrição de cada serviço */
+    color: #554d47; /* Cinza médio legível */
+    font-size: 0.95rem; /* Tamanho da descrição */
+} /* Fecha as regras de .cartao p */
+
+.valor { /* Preço do serviço */
+    font-size: 1.15rem; /* Destaca o tamanho do valor */
+    font-weight: 600; /* Seminegrito */
+    color: #9c7248; /* Tom bronze/dourado da marca */
+    margin: 20px 0 16px; /* Dá 20px em cima e 16px embaixo do preço */
+} /* Fecha as regras de .valor */
+
+.botao-escuro { /* Botão de agendamento dentro do cartão */
+    width: 100%; /* Faz o botão ocupar toda a largura do cartão */
+    padding: 12px 16px; /* Coloca 12px em cima/baixo e 16px nas laterais */
+    background-color: #1f1c1a; /* Fundo escuro elegante */
+    color: #ffffff; /* Texto branco */
+    border: 1px solid #1f1c1a; /* Borda da mesma cor do fundo */
+    border-radius: 6px; /* Arredonda os cantos em 6px */
+    font-size: 0.9rem; /* Define o tamanho da fonte */
+    font-weight: 500; /* Peso médio */
+    cursor: pointer; /* Mostra cursor de mãozinha ao passar o mouse */
+    transition: background-color 0.25s ease, color 0.25s ease; /* Suaviza a mudança de cor no hover */
+} /* Fecha as regras de .botao-escuro */
+
+.botao-escuro:hover { /* Estado ao passar o mouse sobre o botão do cartão */
+    background-color: #9c7248; /* Troca o fundo para bronze/dourado */
+    border-color: #9c7248; /* Troca a borda para bronze/dourado */
+} /* Fecha as regras de .botao-escuro:hover */
+
+/* 4. DEPOIMENTOS */
+.grade-dois { /* Grade dos depoimentos */
+    display: grid; /* Ativa layout em grade */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Cria colunas responsivas de no mínimo 280px */
+    gap: 24px; /* Cria 24px de espaço entre os depoimentos */
+    margin-top: 32px; /* Dá 32px de espaço acima da grade */
+    text-align: left; /* Alinha o texto à esquerda */
+} /* Fecha as regras de .grade-dois */
+
+.cartao-depoimento { /* Cartão de depoimento de cliente */
+    background-color: #f7f4ef; /* Fundo creme/areia suave */
+    border-left: 3px solid #9c7248; /* Faixa bronze/dourada de 3px à esquerda */
+    border-radius: 6px; /* Arredonda os cantos em 6px */
+    padding: 24px; /* Dá 24px de espaçamento interno */
+} /* Fecha as regras de .cartao-depoimento */
+
+.cartao-depoimento p { /* Texto do depoimento */
+    font-style: italic; /* Deixa a frase da cliente em itálico */
+    color: #2f2a27; /* Cinza-escuro legível */
+    margin-bottom: 12px; /* Dá 12px de espaço antes do nome */
+} /* Fecha as regras de .cartao-depoimento p */
+
+.cartao-depoimento footer { /* Assinatura com o nome da cliente */
+    font-size: 0.9rem; /* Tamanho discreto para o nome */
+    font-weight: 600; /* Seminegrito para destacar o nome */
+    color: #1f1c1a; /* Cor escura principal */
+} /* Fecha as regras de .cartao-depoimento footer */
+
+/* 7. LOCALIZAÇÃO / MAPA */
+.endereco-linha { /* Linha com endereço e horário */
+    color: #4a433e; /* Cinza-amarronzado suave */
+    margin-bottom: 24px; /* Dá 24px de espaço antes do mapa */
+} /* Fecha as regras de .endereco-linha */
+
+.mapa-quadro { /* Moldura que envolve o mapa incorporado */
+    border-radius: 8px; /* Arredonda os cantos em 8px */
+    overflow: hidden; /* Corta as pontas do iframe para seguir o border-radius */
+    border: 1px solid #e2dbd2; /* Borda fina combinando com o tema */
+} /* Fecha as regras de .mapa-quadro */
+
+/* 5. BOTÃO FLUTUANTE WHATSAPP */
+.whatsapp-fixo { /* Botão fixo no canto inferior direito */
+    position: fixed; /* Fixa o botão na tela mesmo durante a rolagem */
+    right: 18px; /* Posiciona a 18px da borda direita */
+    bottom: 18px; /* Posiciona a 18px da borda inferior */
+    z-index: 1000; /* Garante que fique acima do conteúdo normal da página */
+    background-color: #1f1c1a; /* Fundo escuro elegante */
+    color: #ffffff; /* Texto branco */
+    text-decoration: none; /* Remove o sublinhado do link */
+    padding: 11px 18px; /* Coloca 11px em cima/baixo e 18px nas laterais */
+    border-radius: 999px; /* Deixa o botão em formato pílula totalmente arredondado */
+    font-size: 0.85rem; /* Tamanho discreto do texto */
+    font-weight: 600; /* Seminegrito */
+    border: 1px solid #9c7248; /* Borda fina bronze/dourada */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); /* Sombra suave para destacar do fundo */
+} /* Fecha as regras de .whatsapp-fixo */
+
+/* CELULAR E TABLET */
+@media (max-width: 768px) { /* Regras aplicadas apenas em telas com largura até 768px */
+    .topo { /* Ajusta o topo no celular */
+        flex-direction: column; /* Empilha a marca acima dos links do menu */
+        gap: 10px; /* Dá 10px de espaço entre a marca e o menu */
+        padding: 14px 4%; /* Ajusta padding lateral no celular */
+    } /* Fecha .topo no celular */
+
+    .navegacao { /* Ajusta os links do menu no celular */
+        justify-content: center; /* Centraliza os links horizontalmente */
+        gap: 10px 16px; /* Dá 10px entre linhas e 16px entre links */
+    } /* Fecha .navegacao no celular */
+
+    .navegacao a { /* Ajusta cada link do menu no celular */
+        font-size: 0.86rem; /* Diminui levemente a fonte para caber com folga */
+    } /* Fecha .navegacao a no celular */
+
+    .hero { /* Ajusta a altura do hero no celular */
+        min-height: 76vh; /* Altura equilibrada no celular */
+        padding: 44px 16px; /* Ajusta o espaçamento interno em telas estreitas */
+    } /* Fecha .hero no celular */
+
+    .hero-imagem { /* Ajusta o recorte e o foco da foto no celular */
+        inset: -8% 0; /* Reduz a folga vertical para diminuir o recorte extra no celular */
+        background-position: 62% center; /* Move o foco horizontal um pouco para a direita (62%) */
+    } /* Fecha .hero-imagem no celular */
+
+    .hero-texto h1 { /* Ajusta o título principal no celular */
+        font-size: 2.2rem; /* Reduz o tamanho para caber bem na tela estreita */
+    } /* Fecha .hero-texto h1 no celular */
+
+    .hero-texto p { /* Ajusta o parágrafo no celular */
+        font-size: 1rem; /* Tamanho confortável para telas pequenas */
+        margin-bottom: 24px; /* Reduz levemente o espaço antes dos botões */
+    } /* Fecha .hero-texto p no celular */
+
+    .hero-acoes { /* Ajusta os botões no celular */
+        flex-direction: column; /* Empilha os botões um abaixo do outro no celular */
+        align-items: stretch; /* Faz ambos ocuparem a mesma largura confortável para o toque */
+        max-width: 320px; /* Limita a largura dos botões no celular */
+        margin: 0 auto 20px; /* Centraliza o bloco e dá espaço abaixo */
+    } /* Fecha .hero-acoes no celular */
+
+    .destaque-card { /* Empilha foto e conteúdo no celular */
+        grid-template-columns: 1fr; /* Vira uma coluna única */
+        gap: 18px; /* Diminui o espaço entre foto e texto no celular */
+        padding: 16px; /* Reduz o preenchimento interno no celular */
+    } /* Fecha .destaque-card no celular */
+
+    .destaque-conteudo h2 { /* Ajusta o tamanho do nome da peça no celular */
+        font-size: 1.4rem; /* Tamanho mais compacto para telas estreitas */
+    } /* Fecha .destaque-conteudo h2 no celular */
+
+    .destaque-conteudo .botao-escuro { /* Faz o botão ocupar toda a largura no celular */
+        width: 100%; /* Facilita o toque com o polegar no celular */
+        text-align: center; /* Centraliza o texto do botão */
+    } /* Fecha .destaque-conteudo .botao-escuro no celular */
+
+    .secao,
+    .destaque-peca { /* Ajusta o espaçamento das seções no celular */
+        padding: 52px 5%; /* Reduz o espaçamento vertical de 68px para 52px */
+        scroll-margin-top: 104px; /* Compensa a altura maior do menu empilhado no celular ao rolar por âncora */
+    } /* Fecha .secao e .destaque-peca no celular */
+
+    .secao h2 { /* Ajusta os títulos das seções no celular */
+        font-size: 1.7rem; /* Reduz levemente o tamanho dos títulos de seção */
+    } /* Fecha .secao h2 no celular */
+
+    .whatsapp-fixo { /* Ajusta o botão flutuante no celular */
+        right: 14px; /* Aproxima 14px da borda direita */
+        bottom: 14px; /* Aproxima 14px da borda inferior */
+        padding: 10px 15px; /* Deixa o botão mais compacto no celular */
+        font-size: 0.8rem; /* Diminui levemente a fonte no celular */
+    } /* Fecha .whatsapp-fixo no celular */
+} /* Fecha o bloco @media (max-width: 768px) */

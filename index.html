@@ -1,0 +1,171 @@
+<!DOCTYPE html> <!-- Declara que o documento segue o padrão HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma da página como Português do Brasil -->
+
+<head> <!-- Área de metadados e ligação com o arquivo CSS -->
+    <meta charset="UTF-8"> <!-- Garante acentos e caracteres especiais em português -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta a largura da página à tela do celular e do computador -->
+    <title>Lumière | Boutique & Consultoria de Estilo</title> <!-- Define o título exibido na aba do navegador -->
+    <link rel="stylesheet" href="style.css"> <!-- Conecta o arquivo HTML ao arquivo style.css -->
+</head> <!-- Fecha o cabeçalho técnico -->
+
+<body> <!-- Corpo visível da página -->
+
+    <!-- TOPO / NAVEGAÇÃO -->
+    <header class="topo"> <!-- Barra superior fixa no topo com o nome da marca e os links de navegação -->
+        <a href="#" class="marca">LUMIÈRE</a> <!-- Nome principal da boutique que volta ao topo ao ser clicado -->
+        <nav class="navegacao"> <!-- Agrupa os links que rolam até cada seção da página -->
+            <a href="#sobre">Sobre</a> <!-- Rola até a seção #sobre -->
+            <a href="#servicos">Serviços</a> <!-- Rola até a seção #servicos -->
+            <a href="#depoimentos">Depoimentos</a> <!-- Rola até a seção #depoimentos -->
+            <a href="#localizacao">Localização</a> <!-- Rola até a seção #localizacao -->
+        </nav> <!-- Fecha o menu de navegação -->
+    </header> <!-- Fecha o cabeçalho -->
+
+    <!-- 1. PÁGINA INICIAL CHAMATIVA (HERO) -->
+    <section class="hero"> <!-- Seção principal de abertura que recebe o cliente na tela -->
+        <div class="hero-imagem" aria-hidden="true"></div> <!-- Camada da foto de fundo animada pelo parallax no JavaScript -->
+        <div class="hero-escuro" aria-hidden="true"></div> <!-- Camada degradê escura sobre a foto para manter o texto branco bem legível -->
+
+        <div class="hero-texto"> <!-- Caixa central que organiza o conteúdo principal da abertura -->
+            <span class="etiqueta">NOVA COLEÇÃO • CURADORIA EXCLUSIVA</span> <!-- Selo curto para despertar interesse logo no topo -->
+            <h1>Alta Moda com Alma</h1> <!-- Título principal chamativo da boutique -->
+            <p>Peças selecionadas, ajustes sob medida e consultoria de estilo para você vestir looks que valorizam seu corpo e sua rotina.</p> <!-- Promessa clara do que o cliente encontra -->
+
+            <div class="hero-acoes"> <!-- Agrupa os dois botões principais da página inicial -->
+                <a href="#servicos" class="botao-claro">Ver Serviços e Preços</a> <!-- Leva direto para os serviços com valores -->
+                <a href="https://wa.me/5521999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20Lumière."
+                   class="botao-destaque"
+                   target="_blank"
+                   rel="noopener noreferrer">Agendar no WhatsApp</a> <!-- Abre conversa direta no WhatsApp em nova aba com segurança -->
+            </div> <!-- Fecha o grupo de botões -->
+
+            <div class="hero-beneficios"> <!-- Pequena faixa de confiança logo abaixo dos botões -->
+                <span>Atendimento com hora marcada</span> <!-- Destaca conveniência para o cliente -->
+                <span>•</span> <!-- Separador visual discreto -->
+                <span>Consultoria e ajustes</span> <!-- Destaca o diferencial de serviço da loja -->
+            </div> <!-- Fecha a faixa de benefícios -->
+        </div> <!-- Fecha a caixa central de texto -->
+    </section> <!-- Fecha a seção hero -->
+
+    <!-- DESTAQUE DE PEÇA EM LANÇAMENTO / CONDIÇÃO ESPECIAL -->
+    <section id="destaque-peca" class="destaque-peca"> <!-- Seção logo após o hero para destacar uma peça específica -->
+        <div class="caixa"> <!-- Limita a largura máxima e centraliza o conteúdo -->
+            <div class="destaque-card"> <!-- Cartão que divide a foto da peça de um lado e preço/botão do outro -->
+                <div class="destaque-foto"> <!-- Moldura que envolve a imagem da peça em destaque -->
+                    <img src="https://static.ecosweb.com.br/public/produtos/moda-feminina/sobretudo/sobretudo-caramelo-com-faixa_346545_600_11.webp"
+                         alt="Sobretudo caramelo com faixa na cintura em destaque na Lumière"> <!-- Foto da peça com texto alternativo descritivo -->
+                </div> <!-- Fecha a moldura da foto -->
+
+                <div class="destaque-conteudo"> <!-- Coluna com selo, nome da peça, descrição, preço e botão -->
+                    <span class="destaque-selo">LANÇAMENTO DA SEMANA</span> <!-- Etiqueta indicando que a peça é destaque/novidade -->
+                    <h2>Sobretudo Caramelo Estruturado</h2> <!-- Nome da peça em destaque -->
+                    <p>Corte alongado com faixa na cintura e toque macio, ideal para compor produções elegantes do dia à noite.</p> <!-- Descrição curta da peça -->
+
+                    <div class="destaque-preco-linha"> <!-- Agrupa o preço em destaque e a condição -->
+                        <span class="valor destaque-preco">R$ 289,90</span> <!-- Preço da peça em destaque -->
+                        <span class="destaque-condicao">Em até 3x sem juros</span> <!-- Condição complementar de pagamento -->
+                    </div> <!-- Fecha a linha de preço -->
+
+                    <button type="button"
+                            class="botao-escuro btn-agendar"
+                            data-servico="Sobretudo Caramelo Estruturado (R$ 289,90)"> <!-- Envia automaticamente esta peça na mensagem do WhatsApp -->
+                        Reservar ou Tirar Dúvida no WhatsApp
+                    </button> <!-- Botão que abre o WhatsApp com o nome e valor da peça -->
+                </div> <!-- Fecha a coluna de conteúdo -->
+            </div> <!-- Fecha o cartão de destaque -->
+        </div> <!-- Fecha a caixa -->
+    </section> <!-- Fecha a seção de destaque da peça -->
+
+    <!-- 2. SOBRE O NEGÓCIO -->
+    <section id="sobre" class="secao"> <!-- Seção institucional com id="sobre" para rolagem pelo menu -->
+        <div class="caixa"> <!-- Limita largura máxima e centraliza -->
+            <span class="mini-titulo">A BOUTIQUE</span> <!-- Rótulo pequeno acima do título -->
+            <h2>Sobre a Lumière</h2> <!-- Título da seção sobre a loja -->
+            <p class="texto-longo">Nascemos com o propósito de oferecer peças atemporais com acabamento impecável. Mais do que vender roupas, ajudamos você a encontrar combinações que elevam sua autoestima no dia a dia ou em ocasiões especiais.</p> <!-- Descrição da proposta da marca -->
+        </div> <!-- Fecha a caixa -->
+    </section> <!-- Fecha a seção sobre -->
+
+    <!-- 3. SERVIÇOS COM PREÇOS -->
+    <section id="servicos" class="secao secao-areia"> <!-- Seção com fundo creme/areia para alternar visualmente -->
+        <div class="caixa"> <!-- Limita largura e centraliza -->
+            <span class="mini-titulo">ATENDIMENTO PERSONALIZADO</span> <!-- Rótulo pequeno acima do título -->
+            <h2>Nossos Serviços & Preços</h2> <!-- Título da seção de serviços -->
+
+            <div class="grade"> <!-- Grade responsiva para os cartões de serviço -->
+                <article class="cartao"> <!-- Cartão do primeiro serviço -->
+                    <h3>Consultoria de Estilo</h3> <!-- Nome do serviço -->
+                    <p>Análise de coloração e montagem de looks completos com nossas peças.</p> <!-- Descrição do serviço -->
+                    <div class="valor">R$ 150,00</div> <!-- Preço em destaque -->
+                    <button type="button" class="botao-escuro btn-agendar" data-servico="Consultoria de Estilo (R$ 150,00)">Agendar no WhatsApp</button> <!-- Botão que envia este serviço ao WhatsApp via JS -->
+                </article> <!-- Fecha o primeiro cartão -->
+
+                <article class="cartao"> <!-- Cartão do segundo serviço -->
+                    <h3>Ajustes de Alfaiataria</h3> <!-- Nome do serviço -->
+                    <p>Bainha, ajuste de cintura e modelagem sob medida para peças da loja.</p> <!-- Descrição do serviço -->
+                    <div class="valor">A partir de R$ 45,00</div> <!-- Preço inicial -->
+                    <button type="button" class="botao-escuro btn-agendar" data-servico="Ajustes de Alfaiataria (A partir de R$ 45,00)">Agendar no WhatsApp</button> <!-- Botão de agendamento -->
+                </article> <!-- Fecha o segundo cartão -->
+
+                <article class="cartao"> <!-- Cartão do terceiro serviço -->
+                    <h3>Atendimento VIP</h3> <!-- Nome do serviço -->
+                    <p>Horário reservado exclusivamente para você experimentar a coleção com calma.</p> <!-- Descrição do serviço -->
+                    <div class="valor">Gratuito</div> <!-- Valor gratuito -->
+                    <button type="button" class="botao-escuro btn-agendar" data-servico="Atendimento VIP (Gratuito)">Agendar no WhatsApp</button> <!-- Botão de agendamento -->
+                </article> <!-- Fecha o terceiro cartão -->
+            </div> <!-- Fecha a grade de serviços -->
+        </div> <!-- Fecha a caixa -->
+    </section> <!-- Fecha a seção de serviços -->
+
+    <!-- 4. DEPOIMENTOS DE CLIENTES -->
+    <section id="depoimentos" class="secao"> <!-- Seção de depoimentos -->
+        <div class="caixa"> <!-- Limita largura e centraliza -->
+            <span class="mini-titulo">EXPERIÊNCIAS REAIS</span> <!-- Rótulo pequeno acima do título -->
+            <h2>Depoimentos de Clientes</h2> <!-- Título da seção -->
+
+            <div class="grade-dois"> <!-- Grade responsiva para os cartões de depoimento -->
+                <blockquote class="cartao-depoimento"> <!-- Bloco semântico ideal para citações de clientes -->
+                    <p>"O atendimento VIP mudou minha forma de comprar roupas. Encontrei o vestido perfeito sem pressa!"</p> <!-- Depoimento da cliente -->
+                    <footer>— Mariana Silva</footer> <!-- Assinatura da cliente -->
+                </blockquote> <!-- Fecha o primeiro depoimento -->
+
+                <blockquote class="cartao-depoimento"> <!-- Segundo depoimento -->
+                    <p>"Peças de excelente qualidade e o ajuste de alfaiataria deixou o blazer impecável no meu corpo."</p> <!-- Depoimento da cliente -->
+                    <footer>— Camila Andrade</footer> <!-- Assinatura da cliente -->
+                </blockquote> <!-- Fecha o segundo depoimento -->
+            </div> <!-- Fecha a grade de depoimentos -->
+        </div> <!-- Fecha a caixa -->
+    </section> <!-- Fecha a seção de depoimentos -->
+
+    <!-- 7. LOCALIZAÇÃO / MAPA -->
+    <section id="localizacao" class="secao secao-areia"> <!-- Seção final com endereço, horário e mapa -->
+        <div class="caixa"> <!-- Limita largura e centraliza -->
+            <span class="mini-titulo">VISITE A LOJA</span> <!-- Rótulo pequeno acima do título -->
+            <h2>Localização / Mapa</h2> <!-- Título da seção -->
+            <p class="endereco-linha">Rua das Flores, 123 - Centro | Seg a Sáb, das 09h às 19h</p> <!-- Endereço e horário resumidos -->
+
+            <div class="mapa-quadro"> <!-- Moldura arredondada para o mapa incorporado -->
+                <iframe
+                    src="https://www.google.com/maps?q=Rua+das+Flores,+123,+Centro&output=embed"
+                    width="100%"
+                    height="320"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa da localização da boutique">
+                </iframe> <!-- Incorpora o mapa interativo dentro da página -->
+            </div> <!-- Fecha o quadro do mapa -->
+        </div> <!-- Fecha a caixa -->
+    </section> <!-- Fecha a seção de localização -->
+
+    <!-- 5. BOTÃO FLUTUANTE DE WHATSAPP -->
+    <a href="https://wa.me/5521999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20boutique."
+       class="whatsapp-fixo"
+       target="_blank"
+       rel="noopener noreferrer"> <!-- Abre o WhatsApp em nova aba com proteção de segurança -->
+        WhatsApp
+    </a> <!-- Fecha o botão flutuante -->
+
+    <script src="script.js"></script> <!-- Carrega o arquivo JavaScript no final do body -->
+</body> <!-- Fecha o corpo da página -->
+</html> <!-- Fecha o documento HTML -->
